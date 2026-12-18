@@ -1,7 +1,7 @@
 /* ===== shared helpers ===== */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const API = "http://localhost:8001";   // your FastAPI backend
+const API = "https://content-mind-wr6i.onrender.com";   // your FastAPI backend
 const GOOGLE_CLIENT_ID = "803061688802-jdcj641ape4torjgmtlh8bd0foqpc4hq.apps.googleusercontent.com";           // paste your Google OAuth Web client ID here (it is public, not a secret)
 
 // Demo storage in the browser. Your backend database will replace this later.
