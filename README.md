@@ -5,7 +5,14 @@
 
 It aims to make content creation smarter by helping users understand their audience, learn from previous content performance, and build better content strategies.
 
-🌐 **Live Website:** https://prabhas-kumar79.github.io/content-mind/](https://prabhas-kumar79.github.io/Content-Mind/
+## Live Demo
+
+🔗 **Website:** [https://prabhas-kumar79.github.io/Content-Mind/](https://prabhas-kumar79.github.io/Content-Mind/)
+
+⚙️ **Backend API:** [https://content-mind-wr6i.onrender.com/api/health](https://content-mind-wr6i.onrender.com/api/health)
+
+> Note: the backend runs on a free plan, so the first request can take 30-60 seconds to wake up.
+> YouTube, Groq and Google sign-in use live APIs. Facebook and Instagram run in demo mode.
 
 ## 🚀 Introduction
 
@@ -39,7 +46,7 @@ Users can create an account, set up their profile, connect their social media ch
 
 Visit ContentMind:
 
-https://prabhas-kumar79.github.io/content-mind/](https://prabhas-kumar79.github.io/Content-Mind/
+[https://prabhas-kumar79.github.io/Content-Mind/](https://prabhas-kumar79.github.io/Content-Mind/)
 
 ## 🎯 Project Objective
 
