@@ -5,7 +5,7 @@
 
 It aims to make content creation smarter by helping users understand their audience, learn from previous content performance, and build better content strategies.
 
-🌐 **Live Website:** https://prabhas-kumar79.github.io/content-mind/
+🌐 **Live Website:** https://prabhas-kumar79.github.io/content-mind/](https://prabhas-kumar79.github.io/Content-Mind/
 
 ## 🚀 Introduction
 
@@ -39,7 +39,7 @@ Users can create an account, set up their profile, connect their social media ch
 
 Visit ContentMind:
 
-https://prabhas-kumar79.github.io/content-mind/
+https://prabhas-kumar79.github.io/content-mind/](https://prabhas-kumar79.github.io/Content-Mind/
 
 ## 🎯 Project Objective
 
