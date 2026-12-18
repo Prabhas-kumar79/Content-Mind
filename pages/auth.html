@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ContentMind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body data-page="auth">
+<div id="shell">
+  <aside class="brand">
+    <a class="wm" href="auth.html"><i></i>ContentMind</a>
+    <div>
+      <h2>The content strategist that <mark style="color:var(--ink)">remembers</mark>.</h2>
+      <div class="notes">
+        <div class="note">Case studies earned 2.4x the reach of how-to posts.</div>
+        <div class="note">Skip webinars. Three of them fell flat.</div>
+        <div class="note">Your editor keeps cutting exclamation marks.</div>
+      </div>
+    </div>
+    <small>What a brand's agent knows after six weeks.</small>
+  </aside>
+
+  <main id="pane">
+
+    <!-- SIGN IN -->
+    <section class="form" id="v-login">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to pick up your content plan where you left it.</p>
+      <button class="btn alt" style="margin-top:0" id="google">Continue with Google</button>
+      <div class="or">or use your account</div>
+      <label for="l-id">Email or username</label>
+      <input class="in" id="l-id" autocomplete="username">
+      <label for="l-pw">Password</label>
+      <div class="pw">
+        <input class="in" id="l-pw" type="password" autocomplete="current-password">
+        <button type="button" data-eye="l-pw">Show</button>
+      </div>
+      <div class="between">
+        <span class="err" id="l-err" style="margin:0"></span>
+        <button class="link" id="to-forgot">Forgot password?</button>
+      </div>
+      <button class="btn" id="l-go">Sign in</button>
+      <p class="hint center">New to ContentMind? <button class="link" id="to-signup">Create an account</button></p>
+    </section>
+
+    <!-- FORGOT PASSWORD -->
+    <section class="form" id="v-forgot" hidden>
+      <h1>Reset your password</h1>
+      <p class="sub">Enter your account email and we'll send a reset link.</p>
+      <label for="f-em">Email</label>
+      <input class="in" id="f-em" type="email">
+      <div class="err" id="f-err"></div>
+      <div class="hint" id="f-ok" style="color:var(--ok)"></div>
+      <button class="btn" id="f-go">Send reset link</button>
+      <button class="btn alt" id="back">Back to sign in</button>
+    </section>
+
+    <!-- SIGN UP: 3 steps -->
+    <section class="form" id="v-signup" hidden>
+      <div class="prog"><span>Step <b id="sn">1</b> of 3</span><span class="line"><i id="pbar"></i></span><span id="sl">Details</span></div>
+
+      <!-- STEP 1: FULL DETAILS -->
+      <div id="st1">
+        <h1>Your details</h1>
+        <p class="sub">Tell us who you are and who you create for.</p>
+
+        <label for="s-name">Full name</label>
+        <input class="in" id="s-name" autocomplete="name">
+
+        <div class="row">
+          <div><label for="s-user">Username</label><input class="in" id="s-user" autocomplete="username"></div>
+          <div><label for="s-mob">Mobile number</label><input class="in" id="s-mob" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 digits"></div>
+        </div>
+
+        <label for="s-em">Email</label>
+        <input class="in" id="s-em" type="email" autocomplete="email">
+
+        <div id="pwbox">
+          <div class="row">
+            <div>
+              <label for="s-pw">Password</label>
+              <div class="pw">
+                <input class="in" id="s-pw" type="password" autocomplete="new-password">
+                <button type="button" data-eye="s-pw">Show</button>
+              </div>
+            </div>
+            <div>
+              <label for="s-pw2">Confirm password</label>
+              <input class="in" id="s-pw2" type="password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="meter"><b id="meter"></b></div>
+          <div class="hint" id="mtxt">Use 8+ characters with a number and a symbol.</div>
+        </div>
+
+        <label for="s-dob">Date of birth</label>
+        <input class="in" id="s-dob" type="date">
+        <div class="hint" id="age">We calculate your age from this.</div>
+
+        <label for="s-role">What best describes you?</label>
+        <select class="in" id="s-role"></select>
+
+        <label>Which age groups do you mainly create for?</label>
+        <div class="chips" id="targets"></div>
+
+        <input class="hp" id="s-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="bot" id="bot">
+          <div class="scan"></div>
+          <div class="row2">
+            <div class="box" id="box" role="checkbox" tabindex="0" aria-checked="false"></div>
+            <span id="bt">I'm not a robot</span>
+            <small>ContentMind<br>human check</small>
+          </div>
+          <div class="ch" id="ch">
+            <span id="q"></span>
+            <input class="in" id="qa" inputmode="numeric" style="width:90px;display:inline-block;margin:0 8px">
+            <button class="link" id="qgo">Verify</button>
+          </div>
+        </div>
+
+        <label style="display:flex;gap:9px;align-items:flex-start;font-weight:400;margin-top:18px">
+          <input type="checkbox" id="terms" style="margin-top:4px">
+          <span>I agree to the Terms of Service and Privacy Policy, and consent to my data being used to personalise my content strategy.</span>
+        </label>
+
+        <div class="err" id="e1"></div>
+        <button class="btn" id="n1">Submit</button>
+        <button class="btn alt" id="g2">Fill from Google instead</button>
+      </div>
+
+      <!-- STEP 2: ADDRESS -->
+      <div id="st2" hidden>
+        <h1>Your address</h1>
+        <p class="sub">We use your location to time posts for your audience.</p>
+
+        <label for="s-addr">Street address</label>
+        <input class="in" id="s-addr" autocomplete="street-address" placeholder="House or flat number, street, area">
+
+        <div class="row">
+          <div><label for="s-state">State or union territory</label><select class="in" id="s-state"></select></div>
+          <div><label for="s-city">Metro city</label><select class="in" id="s-city"></select></div>
+        </div>
+
+        <div id="city2box" hidden>
+          <label for="s-city2">Your city or town</label>
+          <input class="in" id="s-city2" autocomplete="address-level2">
+        </div>
+
+        <label for="s-pin">PIN code</label>
+        <input class="in" id="s-pin" type="tel" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 digits" autocomplete="postal-code">
+
+        <div class="err" id="e2"></div>
+        <button class="btn" id="n2">Submit</button>
+        <button class="btn alt" data-back="1">Back</button>
+      </div>
+
+      <!-- STEP 3: CONNECTIONS -->
+      <div id="st3" hidden>
+        <h1>Connect your channels</h1>
+        <p class="sub">Link Facebook, Instagram and YouTube so we can learn from your results. You can skip this and link later.</p>
+        <div id="plats"></div>
+        <button class="btn" id="to-dash">Finish and go to dashboard</button>
+        <button class="btn alt" id="skip">Skip for now</button>
+      </div>
+
+      <p class="hint center">Already registered? <button class="link" id="to-login">Sign in</button></p>
+    </section>
+
+  </main>
+</div>
+<script src="../js/app.js"></script>
+</body>
+</html>
