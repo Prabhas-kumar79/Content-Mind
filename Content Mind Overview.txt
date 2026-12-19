@@ -1,0 +1,254 @@
+CONTENT MIND
+The Content Strategist That Remembers
+
+Turning a creator's own history into a better content plan.
+
+Live Website: https://prabhas-kumar79.github.io/content-mind/
+
+
+==============================
+OVERVIEW
+==============================
+
+Content Mind is a content strategy assistant for social media creators. It helps creators plan what to post, understand how their content is performing, and avoid repeating what they have already done.
+
+Unlike general-purpose AI chatbots that start from zero every session, Content Mind keeps a long-term memory of each creator: what they asked, what they posted, what they accepted or rejected, and who their audience is. That memory is recalled before every answer.
+
+The project combines a large language model, persistent memory, live channel data and a creator dashboard.
+
+
+==============================
+THE PROBLEM
+==============================
+
+Creators frequently deal with:
+
+- Not knowing what to post next.
+- Repeating topics they have already covered.
+- Missing content gaps.
+- Guessing which formats suit their audience.
+- Advice that is generic and ignores their own results.
+- Planning that takes hours every week.
+
+Generic tools forget the creator after every session, so the advice never improves.
+
+
+==============================
+OUR SOLUTION
+==============================
+
+Content Mind brings creator history, live channel data and AI together.
+
+It is designed to:
+
+- Remember each creator's questions, results, preferences and audience.
+- Recall relevant history before answering.
+- Suggest a content plan with the reason behind every suggestion.
+- Learn from Accept and Reject feedback on those suggestions.
+- Show real channel statistics next to the plan.
+
+
+==============================
+KEY FEATURES
+==============================
+
+1. Long-Term Creator Memory
+Uses Hindsight to store and recall what each creator has done, asked, accepted, rejected and preferred. Every creator has a separate memory bank.
+
+2. Sign-In and Sign-Up
+Continue with Google, or sign in with email and password, with a forgot password option. Sign-up is a 3-step flow: name, username, mobile number, email and date of birth (age is calculated automatically), creator role, target audience age groups, a human check, and then state, metro city and PIN code.
+
+3. Dashboard Overview
+Views, engagement rate, followers and posts for the last 7 days, a reach chart for the last 10 posts, and a recent activity list.
+
+4. Content Plan
+Suggested videos and posts, each shown together with the memory it is based on. Creators can Accept or Reject each suggestion, and that feedback is remembered.
+
+5. Ask Your Strategist
+A chat assistant with quick prompts such as planning the week, gaining followers faster and finding content gaps. Answers use the creator's data and remembered history.
+
+6. Memory On/Off Toggle
+Lets a creator compare answers with and without memory to see the difference.
+
+7. Analytics
+Demand for the creator's role, a typical earning range, the best format for the role, a 6-month demand trend, and how creators in the same role earn money.
+
+8. Channels and Goals
+Connect YouTube, Facebook and Instagram, and track progress toward a subscriber goal. A YouTube channel can be entered as a handle, a channel link, a channel ID or the channel name.
+
+
+==============================
+TECHNOLOGY STACK
+==============================
+
+- Python with FastAPI: backend
+- Groq: language model
+- Hindsight: long-term agent memory
+- YouTube Data API: channel and video statistics
+- Meta Graph API: Instagram and Facebook statistics
+- HTML, CSS and JavaScript: website
+- GitHub Pages: website hosting
+
+
+==============================
+HOW HINDSIGHT MEMORY IS USED
+==============================
+
+Every creator gets an isolated memory bank, so one creator's history never shapes another creator's advice.
+
+- Storing: questions, connected accounts and Accept or Reject choices are saved to the creator's memory, each labelled by type.
+- Recalling: before each answer, the backend recalls the most relevant memories for that question (up to eight) and gives them to the model together with the creator's live channel data.
+- Visible memory: a Memory page shows what the agent has remembered, and the on/off toggle shows how answers change with and without it.
+
+
+==============================
+HOW IT WORKS
+==============================
+
+1. The creator signs in and connects their channels.
+2. The creator asks a question or opens the content plan.
+3. The backend recalls the relevant memories from Hindsight and fetches live channel data.
+4. The language model combines the memories and the data into a specific answer.
+5. The creator's question and choices are saved back to memory, so the next answer is better.
+
+
+==============================
+HOW IT HELPS REAL CREATORS
+==============================
+
+- A YouTuber planning the week gets a plan based on what worked before, instead of a blank page.
+- A creator who keeps repeating topics is shown what has already been covered and where the gaps are.
+- A new creator choosing a format can see whether long videos or short videos suit their role and how people in that role earn.
+- A regional-language creator gets advice that fits their location and audience age groups.
+- A social media manager handling several creators keeps each creator's history separate.
+- Anyone who forgets what they tried can recall past experiments instead of repeating them.
+
+
+==============================
+PROJECT STRUCTURE
+==============================
+
+The project is organised into a backend folder that holds the Python FastAPI application, a css folder for styling, a js folder for the website logic, and a pages folder with the sign-in page and the dashboard page. The root also holds the home page, the privacy page, the deployment configuration and the list of required packages.
+
+
+==============================
+SETUP
+==============================
+
+What you need:
+
+- Python 3.10 or later
+- A Groq API key
+- Hindsight API credentials
+- A YouTube Data API key
+- A Meta access token and Instagram Business ID (optional)
+
+Steps:
+
+1. Download or clone the project from https://github.com/Prabhas-kumar79/content-mind
+2. Install the required packages listed in the project.
+3. Create a private settings file in the backend folder and add your own keys: the YouTube key, the Meta token and Instagram Business ID, the Groq key and model list, the Hindsight address and key, and the list of websites allowed to call the backend.
+4. Start the backend on port 8000 and check its health page to confirm which keys are loaded.
+5. Start the website on port 5500 and open the sign-in page.
+
+Never upload your real settings file or API keys to GitHub.
+
+To use the live GitHub Pages site with live data, the backend must be deployed to its own public address. That address must be set in the website code, and the GitHub Pages address must be added to the backend's allowed websites.
+
+
+==============================
+CURRENT SCOPE
+==============================
+
+- YouTube channel data is live.
+- Instagram and Facebook live data depends on Meta app approval and account type.
+- Demand scores and earning ranges are estimates for planning, not guaranteed income.
+
+
+==============================
+DEVELOPMENT ROADMAP
+==============================
+
+V1: Sign-in, sign-up and creator profile
+V2: Hindsight memory, Groq assistant and content plan
+V3: Live YouTube data and channel goals
+V4: Regional trending-content scan, refreshed daily
+V5: Live Instagram and Facebook data
+V6: Public backend deployment and production hardening
+
+
+==============================
+PROJECT VISION
+==============================
+
+Our vision is to make Content Mind the strategist every creator wishes they had: one that remembers every experiment, knows the audience, and turns past results into the next best post.
+
+
+==============================
+SECURITY
+==============================
+
+- API credentials are kept in a private settings file and are never committed.
+- Each creator's memory is stored in a separate bank.
+- Production deployments require appropriate access controls.
+
+
+==============================
+REVIEW
+==============================
+
+How this review was done
+I reviewed the public GitHub repository (latest version at the time of writing) and opened the live sign-in page on GitHub Pages. I read the backend and website code and checked the repository for exposed keys. I also looked at a screen recording of the signed-in dashboard, because I could not sign in to the live site myself. I did not test the hosted backend directly, so its speed and uptime are not covered here.
+
+What works well
+- The live sign-in page loads and matches the repository: Google sign-in, email or username sign-in, show and hide password, forgot password, and a link to create an account.
+- No API keys or tokens appear in the repository, and the private settings file is excluded from version control. The Google sign-in client ID is in the website code, which is normal because it is public by design.
+- The channel connector no longer invents numbers. If the backend is unreachable or has no key, the site shows an error instead of made-up followers. It also finds a channel by handle, link, ID or name, and checks the match before accepting it.
+- Every creator has a separate memory bank.
+- The pages have titles, a language setting, mobile layout rules, visible keyboard focus and a reduced-motion option. Text shown on the page is escaped before display.
+- A privacy page is included.
+
+How Hindsight memory is used, and how to see it work
+Memory is central to the product. The agent stores each question, each connected account and each Accept or Reject choice. When a creator rejects a suggestion, the site asks why and remembers the reason. Before every answer, the backend recalls up to eight relevant memories and gives them to the model together with live channel data.
+
+Before and after, which anyone can check: turn the Memory switch off and the Content plan page shows a generic plan. Turn it on and the page says it is using your history, each suggestion shows what was remembered, and the chat answers refer to earlier questions.
+
+Learn more about Hindsight:
+- Hindsight on GitHub: https://github.com/vectorize-io/hindsight
+- Hindsight documentation: https://hindsight.vectorize.io/
+- What agent memory is: https://vectorize.io/what-is-agent-memory
+
+Issues found, and how to fix them
+1. High priority: account passwords are kept in plain text in the browser's own storage and checked there. Accounts exist only on the device where they were created, so signing in on another device will not work. Fix: store accounts on the server with hashed passwords, or rely on Google sign-in only.
+
+2. High priority: the memory and chat requests trust whatever creator identifier the website sends, and nothing proves the caller owns it. Anyone who knows a creator's email or username could ask for that creator's remembered history. Memory bank names are also built by removing symbols and cutting the name to 30 characters, so two different identifiers could end up sharing one bank. Fix: require a verified sign-in token on every memory request, and use a unique ID for the bank name.
+
+3. Medium: the site collects date of birth, mobile number, street address and PIN code. Collect only what the features actually use, and make sure the privacy page describes it.
+
+4. Medium: if the AI model fails, the assistant falls back to a few ready-made replies chosen by words such as plan, grow or ideas. The reply says so, but it is not a real answer. Fix: show a clear retry message and record the cause.
+
+5. Medium: the home page and the dashboard have few accessibility labels. Test keyboard navigation and screen reader support in the dashboard, and measure colour contrast. This was not measured in this review.
+
+6. Low: compiled Python cache files are still committed even though they are now excluded. Remove them from the repository.
+
+7. Low: if the hosted backend is on a free plan, the first request after a quiet period may be slow. Check this before presenting. It was not tested here.
+
+8. Note: demand scores and earning ranges in Analytics are estimates, and should be labelled as such on the page. Instagram and Facebook live data depends on Meta approval.
+
+Overall assessment
+- Idea and memory use: strong. Memory changes what the creator sees, and the creator can see it change.
+- Technical build: a solid base with a separate backend, real channel data, error handling and no exposed keys. Identity and security need work before it handles other people's data.
+- User experience: a clear, consistent path from sign-up to a plan, with a visible memory switch.
+- Real-world value: useful today for an individual creator. Server-side accounts and verified access (issues 1 and 2) are the first things to fix.
+
+
+==============================
+CONTRIBUTORS
+==============================
+
+Project Developer: Prabhas-kumar79
+Project: Content Mind
+Category: Artificial Intelligence | Creator Tools | Agentic AI
+
+
+CONTENT MIND - The Content Strategist That Remembers.

@@ -1,0 +1,220 @@
+Hindsight Made My Content Agent Stop Giving Generic Advice
+
+The first version of my content agent gave a gaming YouTuber and a food blogger the same advice.
+Post consistently. Use hashtags. End with a question.
+Technically correct, and completely useless.
+The fix was not a better prompt. It was giving the agent a memory of each creator.
+
+
+What Content Mind does
+
+Content Mind is a content strategist for social media creators.
+A creator signs up, connects YouTube, Instagram and Facebook, and gets a weekly content plan.
+They also get a chat assistant that explains what is working and what to post next.
+
+The stack is small.
+The website is plain HTML and JavaScript on GitHub Pages.
+The backend is FastAPI.
+Groq serves the language model.
+Hindsight, the open-source agent memory system from Vectorize (https://github.com/vectorize-io/hindsight), stores what the agent learns about each creator.
+
+The interesting part is not the chat.
+It is what happens before the model sees the question.
+
+[Screenshot: the dashboard overview]
+
+
+Two kinds of context
+
+Every question the assistant answers carries two kinds of context, and I keep them separate on purpose.
+
+The first is live context.
+The website builds a short summary on every request: the creator's role, their audience age groups, their city, how many posts and views they had in the last seven days, their engagement rate, their follower numbers per platform, any subscriber goal they set, and their best recent post.
+It is always current because it is computed from the channel data at the moment of the question.
+
+The second is remembered context.
+This is everything the creator did that is not in a channel statistic: what they asked, what they connected, what they accepted, and what they rejected and why.
+That part lives in Hindsight.
+
+Live context tells the model where the creator is today.
+Remembered context tells it how they got there and what they prefer.
+Neither one is enough alone.
+
+
+One memory bank per creator
+
+My first design used one shared bank for everything.
+I dropped it quickly, because one creator's "never post before noon" should not shape another creator's plan.
+Every creator now gets an isolated bank derived from their account identifier:
+
+    def bank(user):
+        clean = re.sub(r"[^a-z0-9]", "", (user or "").lower())[:30]
+        return BANK + "-" + clean
+
+    hs.retain(bank_id=bank(user), content=content.strip(), tags=["type:" + kind])
+
+Writing to memory is one call.
+The kind tag records why something was stored: a question, a connected account, a suggestion that was accepted or rejected.
+I never had to design a schema, which is what I wanted when I first read the Hindsight documentation (https://hindsight.vectorize.io/).
+
+
+Everything the creator does becomes a memory
+
+The website has one small function that records activity.
+Signing in, connecting a channel, asking a question, accepting an idea and rejecting an idea each send a short event to the backend.
+The backend route is three lines long:
+
+    ok = await asyncio.to_thread(remember, request.user, request.kind, request.text)
+    return {"ok": ok, "hindsight": ok}
+
+I did not decide in advance which events would matter.
+I stored the ones that describe a decision and let recall sort out relevance later.
+That turned out to be the right call, because the useful memories were never the ones I would have guessed.
+
+
+Recall at the question, not at login
+
+I considered loading a creator's whole history into every conversation.
+That gets expensive and noisy quickly.
+Instead, I recall against the actual question and cap the result at eight memories:
+
+    result = hs.recall(bank_id=bank(user), query=query, budget="mid")
+
+Ask about Reels and you get Reel-related history.
+Ask about growth and you get different memories.
+
+The recalled memories go into the prompt next to the live context.
+The system prompt tells the model to use that history when it is relevant, and never to repeat an earlier answer.
+That second rule only works because the history is actually there.
+
+
+What changes with memory
+
+The assistant takes a memory flag, and the website exposes it as a switch on every page.
+It is the cheapest evaluation I could build: look at the same page both ways.
+
+With the switch off, the Content plan page shows a generic plan, the kind of advice anyone could get anywhere.
+With the switch on, the page says it is using your history.
+Each suggestion shows what it remembered, and every suggestion has Accept and Reject buttons.
+
+The chat works the same way.
+Ask "What should I post this week?" with memory off and you get a template.
+Ask with memory on and the answer is built from your earlier questions, your connected channels and your accepted or rejected ideas.
+
+[Screenshot: the Content plan page with memory on, showing the remembered lines and the Accept and Reject buttons]
+
+[Screenshot: the same page with memory off]
+
+
+Rejecting is where memory earns its place
+
+When a creator rejects an idea, the site asks why and stores the reason.
+Say I reject a webinar recap with the note that my audience skipped the last three webinars.
+That reason is now part of my history.
+The next plan is built with it in front of the model instead of starting fresh.
+
+A thumbs-down alone would tell the agent very little.
+A reason tells it what to stop doing, and a stored reason survives long after the conversation is closed.
+
+
+Goals and growth pace
+
+Creators can set a subscriber goal per channel, and the dashboard tracks progress toward it.
+The website also keeps follower snapshots over time, so it can estimate how fast a channel is growing.
+
+I want to be clear about what this is.
+The growth estimate is plain arithmetic on stored numbers, not memory.
+But the goal and the pace go into the live context, so the assistant can say whether a goal is realistic before it suggests how to reach it.
+Keeping the arithmetic out of the memory layer made both easier to test.
+
+[Screenshot: the Channels page with a subscriber goal and progress bar]
+
+
+The bug that taught me what to retain
+
+The harshest lesson came from the channel connector, not the model.
+
+When a creator connects YouTube, the backend looks up the channel and uses its numbers.
+My first lookup used YouTube's exact handle match and, if that failed, took the top search result.
+For Techno Gamerz, a channel with tens of millions of subscribers, the real handle is TechnoGamerzOfficial.
+The lookup missed and returned a different channel entirely.
+
+It got worse.
+An early version of the connector also fell back to estimated numbers when the backend could not be reached.
+For a while the interface showed 49K subscribers for channels with millions.
+If that number had been written to memory, every later answer would have been built on a figure I invented.
+
+The fix was to verify every search candidate against the name the creator typed before accepting it:
+
+    want = yt_name(handle)
+    for c in details.get("items", []):
+        title = yt_name(c["snippet"].get("title"))
+        custom = yt_name(c["snippet"].get("customUrl"))
+        if want and want in (title, custom):
+            return c
+
+The helper lowercases a name and strips everything except letters and digits.
+So "Techno Gamerz", "TechnoGamerz" and "@TechnoGamerzOfficial" all resolve to the same channel.
+If nothing matches, the backend now returns not found, and the interface shows an error instead of a number.
+
+Memory amplifies whatever you give it.
+A wrong number in a log is a bug.
+A wrong number in an agent's memory is a belief, and the agent will reason from it with confidence.
+
+
+When the model goes down
+
+Groq calls can fail from a bad key, a retired model or a rate limit.
+I try each configured model in order, and only then fall back to a few ready-made replies.
+The response says which model answered, or that it was the fallback.
+The reply itself says it is a basic answer because the AI service did not respond.
+
+I once spent an afternoon thinking the agent had gone generic when the model had actually been failing in silence.
+A degraded mode should announce itself.
+
+
+What I would fix next
+
+The first version trusts the creator identifier that the website sends.
+That identifier decides which memory bank is read, and nothing yet proves the caller owns it.
+Anyone who knew a creator's email could ask for that creator's history.
+
+The bank name is also built by stripping symbols and cutting the identifier to 30 characters.
+Two different identifiers could land in one bank.
+
+The next step is a verified sign-in token on every memory request, and a unique ID for the bank name.
+Memory is only as private as the identity in front of it.
+
+
+Lessons learned
+
+1. Give every user their own memory bank from day one.
+Retrofitting isolation later means migrating data you have already mixed together.
+
+2. Keep live data and remembered data separate.
+Statistics should be computed fresh. Memory should hold decisions, preferences and reasons.
+
+3. Recall against the question.
+Query-time recall keeps prompts small and answers specific. Loading everything just trades one kind of generic for another.
+
+4. Retain facts you have verified, not guesses.
+Validate at the boundary, such as a channel lookup or a number from an API, before anything reaches memory.
+
+5. Build a memory off switch early.
+Looking at one page both ways taught me more than reading prompts, and it is the fastest way to show someone else what memory changes.
+
+6. Treat identity as part of the memory design.
+The bank key decides who sees what, so it needs the same care as a password.
+
+
+What's next
+
+Right now the agent remembers what each creator asks and does.
+I want it to remember what the platforms reward over time.
+Then a creator's own results can be compared with what is working in their niche and region.
+
+That depends on getting the retain step right.
+The channel lookup taught me how easy that is to get wrong.
+
+If you are building an agent that talks to the same person more than once, agent memory (https://vectorize.io/what-is-agent-memory) is worth building in early.
+I would do it before the fancy prompt.
